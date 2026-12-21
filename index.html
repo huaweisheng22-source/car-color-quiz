@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>什么颜色的车，最旺你？｜九十脉互动小测试</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --card: #fbf9f4;
+      --ink: #1e1c1a;
+      --muted: #665f57;
+      --accent: #b84316;
+      --accent-dark: #94340f;
+      --border: #e5dfd3;
+      --pill: #f6f2e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    h1 span { color: var(--accent); display: block; }
+    .lead {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 36px rgba(30, 28, 26, 0.06);
+    }
+    .hero-car {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 26px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn:active { transform: scale(0.99); }
+    .btn-ghost {
+      background: var(--pill);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { background: #ece5d6; }
+    .footnote {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .bar {
+      height: 6px;
+      background: #e9e2d4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-title {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 18px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover {
+      border-color: var(--accent);
+      background: #fdf6f2;
+    }
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .zodiac-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 24px 18px; }
+    }
+    .result-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .result-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .result-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .meta-box {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badge-icon">脉</div>
+      <span>九十脉小测试 · 纯属娱乐，开心最重要</span>
+    </div>
+
+    <div id="intro">
+      <h1>什么颜色的车，<span>最旺你？</span></h1>
+      <p class="lead">
+        选车颜色这件事，有人看颜值，有人看耐不耐脏——但你有没有想过，哪个颜色跟你的气场最合、开出去最顺？<br />
+        回答 6 个小问题，结合你的星座属性和性格偏好，测出你的专属旺运车色。
+      </p>
+      <div class="chips">
+        <div class="chip">✦ 6 道题 · 约 1 分钟</div>
+        <div class="chip">✦ 只问星座和喜好</div>
+        <div class="chip">✦ 不填姓名电话</div>
+      </div>
+
+      <div class="panel">
+        <div class="hero-car">
+          <svg width="340" height="118" viewBox="0 0 340 118" fill="none" aria-hidden="true">
+            <path d="M58 76C63 51 86 33 116 30L208 30C238 30 264 46 282 69L308 75C319 77 325 85 325 94C325 99 321 102 315 102H295C291 84 275 72 256 72C237 72 221 84 217 102H121C117 84 101 72 82 72C63 72 47 84 43 102H26C19 102 15 98 15 91C15 82 23 77 34 76L58 76Z" fill="#b84316"/>
+            <path d="M104 39H158V64H82L104 39ZM170 39H208C226 39 243 49 256 64H170V39Z" fill="#2b1b12"/>
+            <circle cx="82" cy="96" r="20" fill="#1e1c1a"/>
+            <circle cx="82" cy="96" r="8" fill="#d9d1c3"/>
+            <circle cx="256" cy="96" r="20" fill="#1e1c1a"/>
+            <circle cx="256" cy="96" r="8" fill="#d9d1c3"/>
+          </svg>
+        </div>
+        <button class="btn" onclick="startQuiz()">开始测试 →</button>
+        <div class="footnote">结果仅供娱乐参考，选自己喜欢的永远没错。</div>
+      </div>
+    </div>
+
+    <div id="quiz" class="panel" style="display:none;">
+      <div class="progress-wrap">
+        <span id="stepText">第 1 / 6 题</span>
+        <span id="pctText">0%</span>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <h2 id="qTitle" class="q-title"></h2>
+      <div id="qOptions" class="options"></div>
+      <button class="btn btn-ghost" id="backBtn" onclick="goBack()">← 上一题</button>
+    </div>
+
+    <div id="result" class="panel" style="display:none;">
+      <div class="result-swatch">
+        <span class="dot" id="resDot"></span>
+        <span id="resTag">专属旺运车色</span>
+      </div>
+      <h2 class="result-title" id="resTitle"></h2>
+      <p class="result-desc" id="resDesc"></p>
+      <div class="meta-box">
+        <div><strong>气场关键词：</strong><span id="resKeywords"></span></div>
+        <div><strong>适合场景：</strong><span id="resScene"></span></div>
+        <div><strong>打理提醒：</strong><span id="resTip"></span></div>
+      </div>
+      <button class="btn" onclick="copyShare()">复制测试结果去朋友圈 / 小红书</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">再测一次</button>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = {
+      pearlWhite: {
+        name: "珍珠白 / 象牙白",
+        hex: "#f3f1ec",
+        tag: "清爽通透 · 人缘贵人运",
+        desc: "你的气场像清晨的第一缕光，不抢戏却很有辨识度。白色车能放大你的亲和力，无论是商务洽谈、接送家人还是日常通勤，都容易给人『靠谱、干净、顺眼』的第一印象。",
+        keywords: "通透、松弛、贵人缘、高保值",
+        scene: "跨城通勤、家庭出行、四季百搭",
+        tip: "雨雪天和泥泞路段容易显灰，建议选带镀晶或勤走自动洗车。"
+      },
+      obsidianBlack: {
+        name: "曜石黑 / 墨玉黑",
+        hex: "#232325",
+        tag: "沉稳压场 · 事业财运",
+        desc: "你需要的是『定海神针』般的底气。黑色车最能放大你的决断力和气场，尤其适合做业务、带团队或出席正式场合，稳住节奏后往往更容易谈成关键合作。",
+        keywords: "压场感、决断力、财库稳、高级",
+        scene: "商务接待、夜间高速、气场局",
+        tip: "细微太阳纹比较明显，深色车衣或定期打蜡会更耐看。"
+      },
+      forestGreen: {
+        name: "松石绿 / 墨绿",
+        hex: "#24473b",
+        tag: "生机破局 · 创意与偏财",
+        desc: "你骨子里不喜欢随大流，越是在常规路线里越容易憋出好点子。墨绿既有自然疗愈感，又带一点老钱审美，适合想换赛道、做内容或寻找新机会的阶段。",
+        keywords: "破局、审美在线、松弛感、记忆点",
+        scene: "周末自驾、探店拍照、创意工作",
+        tip: "阳光下层次最绝，阴天偏深沉，属于越看越耐品的色系。"
+      },
+      terracotta: {
+        name: "陶土红 / 暖棕橘",
+        hex: "#b84316",
+        tag: "热烈吸睛 · 行动与曝光运",
+        desc: "你自带行动力和存在感，犹豫只会消耗能量。暖陶色系像一把随身小火苗，能帮你把注意力转化为机会，特别适合做品牌、做自媒体或需要高频曝光的时期。",
+        keywords: "行动力、高曝光、感染力、不内耗",
+        scene: "城市穿梭、活动打卡、抢眼出片",
+        tip: "存在感很强，建议搭配哑光黑或米色内饰平衡视觉温度。"
+      },
+      slateGrey: {
+        name: "水泥灰 / 钛金银",
+        hex: "#8b9096",
+        tag: "理性控场 · 效率与避坑运",
+        desc: "你是典型的务实派，讨厌戏剧化的折腾。灰银色系自带『冷静滤镜』，能帮你少踩坑、省心省力，把精力留在真正能变现和落地的项目上。",
+        keywords: "冷静、抗造、高效率、少折腾",
+        scene: "高频用车、雪季/雨季、长期持有",
+        tip: "最耐脏的『六边形战士』之一，懒人车主首选。"
+      }
+    };
+
+    const ZODIACS = [
+      { label: "白羊/狮子/射手（火象）", scores: { terracotta: 3, obsidianBlack: 1 } },
+      { label: "金牛/处女/摩羯（土象）", scores: { slateGrey: 3, obsidianBlack: 2 } },
+      { label: "双子/天秤/水瓶（风象）", scores: { pearlWhite: 3, forestGreen: 1 } },
+      { label: "巨蟹/天蝎/双鱼（水象）", scores: { forestGreen: 3, pearlWhite: 1 } }
+    ];
+
+    const QUESTIONS = [
+      {
+        title: "你的星座属性更偏向哪一挂？",
+        type: "zodiac"
+      },
+      {
+        title: "最近你最想在生活或事业里『旺』哪一块？",
+        options: [
+          { text: "贵人运和沟通顺畅，少扯皮", scores: { pearlWhite: 3, slateGrey: 1 } },
+          { text: "成交、谈判与核心话语权", scores: { obsidianBlack: 3, terracotta: 1 } },
+          { text: "灵感、副业破局与新圈层", scores: { forestGreen: 3, terracotta: 1 } },
+          { text: "曝光度、行动力与好消息连连", scores: { terracotta: 3, pearlWhite: 1 } }
+        ]
+      },
+      {
+        title: "忙完一整天坐进驾驶座，你最想立刻切换成什么状态？",
+        options: [
+          { text: "安静放空，像进了私人结界", scores: { obsidianBlack: 2, slateGrey: 2 } },
+          { text: "听歌兜风，整个人被充上电", scores: { terracotta: 3, forestGreen: 1 } },
+          { text: "清爽利落，随时准备下一站", scores: { pearlWhite: 3, slateGrey: 1 } },
+          { text: "慢下来看风景，不被时间追着跑", scores: { forestGreen: 3, pearlWhite: 1 } }
+        ]
+      },
+      {
+        title: "朋友评价你时，哪句最常出现？",
+        options: [
+          { text: "『你办事我放心，特别靠谱』", scores: { slateGrey: 2, obsidianBlack: 2 } },
+          { text: "『你审美一直挺稳的，不容易跟风』", scores: { forestGreen: 3, pearlWhite: 1 } },
+          { text: "『你一出现场子就热起来了』", scores: { terracotta: 3 } },
+          { text: "『你挺好相处的，边界感也舒服』", scores: { pearlWhite: 3 } }
+        ]
+      },
+      {
+        title: "面对洗车频率，你的真实态度是？",
+        options: [
+          { text: "可以勤打理，车亮了心情就亮", scores: { obsidianBlack: 2, terracotta: 2 } },
+          { text: "最好脏了也不太明显，省心最重要", scores: { slateGrey: 3, pearlWhite: 1 } },
+          { text: "看心情，偶尔精致一下就够了", scores: { forestGreen: 2, pearlWhite: 2 } }
+        ]
+      },
+      {
+        title: "如果这台车陪你去一个理想周末，你会去哪？",
+        options: [
+          { text: "海边/湖边公路，吹风看日落", scores: { pearlWhite: 2, forestGreen: 2 } },
+          { text: "市中心高楼与精品酒店，高效办事", scores: { obsidianBlack: 3, slateGrey: 1 } },
+          { text: "山林营地或小众美术馆，彻底断网", scores: { forestGreen: 3, slateGrey: 1 } },
+          { text: "热闹市集与美食街区，越夜越精彩", scores: { terracotta: 3, pearlWhite: 1 } }
+        ]
+      }
+    ];
+
+    let current = 0;
+    let answers = [];
+    let finalKey = "pearlWhite";
+
+    function startQuiz() {
+      current = 0;
+      answers = [];
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[current];
+      document.getElementById("stepText").textContent = `第 ${current + 1} / ${QUESTIONS.length} 题`;
+      const pct = Math.round((current / QUESTIONS.length) * 100);
+      document.getElementById("pctText").textContent = `${pct}%`;
+      document.getElementById("barFill").style.width = `${pct}%`;
+      document.getElementById("qTitle").textContent = q.title;
+      document.getElementById("backBtn").style.visibility = current === 0 ? "hidden" : "visible";
+
+      const box = document.getElementById("qOptions");
+      box.innerHTML = "";
+
+      if (q.type === "zodiac") {
+        box.className = "zodiac-grid";
+        ZODIACS.forEach((z, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt";
+          btn.textContent = z.label;
+          btn.onclick = () => selectAnswer(z.scores);
+          box.appendChild(btn);
+        });
+      } else {
+        box.className = "options";
+        q.options.forEach((op) => {
+          const btn = document.createElement("button");
+          btn.className = "opt";
+          btn.textContent = op.text;
+          btn.onclick = () => selectAnswer(op.scores);
+          box.appendChild(btn);
+        });
+      }
+    }
+
+    function selectAnswer(scores) {
+      answers[current] = scores;
+      if (current < QUESTIONS.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goBack() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const totals = { pearlWhite: 0, obsidianBlack: 0, forestGreen: 0, terracotta: 0, slateGrey: 0 };
+      answers.forEach((sc) => {
+        if (!sc) return;
+        Object.entries(sc).forEach(([k, v]) => { totals[k] = (totals[k] || 0) + v; });
+      });
+
+      finalKey = Object.entries(totals).sort((a, b) => b[1] - a[1])[0][0];
+      const info = COLORS[finalKey];
+
+      document.getElementById("barFill").style.width = "100%";
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("resDot").style.background = info.hex;
+      document.getElementById("resTag").textContent = info.tag;
+      document.getElementById("resTitle").textContent = info.name;
+      document.getElementById("resDesc").textContent = info.desc;
+      document.getElementById("resKeywords").textContent = info.keywords;
+      document.getElementById("resScene").textContent = info.scene;
+      document.getElementById("resTip").textContent = info.tip;
+      document.getElementById("toast").textContent = "";
+    }
+
+    function copyShare() {
+      const info = COLORS[finalKey];
+      const text = `我刚测了「什么颜色的车，最旺你？」结果是【${info.name}】（${info.tag}）。气场关键词：${info.keywords}。`;
+      navigator.clipboard?.writeText(text).then(() => {
+        document.getElementById("toast").textContent = "已复制结果文案，去发朋友圈或小红书吧！";
+      }).catch(() => {
+        document.getElementById("toast").textContent = text;
+      });
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+  </script>
+</body>
+</html>
